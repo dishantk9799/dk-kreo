@@ -199,7 +199,7 @@ productContainer.innerHTML = data;
 // ADD TO CART
 document.querySelectorAll('.add-to-cart-btn').forEach((btn, index) => {
     btn.addEventListener('click', () => {
-        let cart = JSON.parse(localStorage.getItem('cart'));
+        let cart = JSON.parse(localStorage.getItem('cart'))||[];
         let exists = cart.find(item => item.name === products[index].name);
         if (exists) {
             alert("Product already added!");
@@ -214,7 +214,7 @@ document.querySelectorAll('.add-to-cart-btn').forEach((btn, index) => {
 // ADD TO WISHLIST
 document.querySelectorAll('.wishlist-btn').forEach((btn, index) => {
     btn.addEventListener('click', () => {
-        let wishlist = JSON.parse(localStorage.getItem('wishlist'));
+        let wishlist = JSON.parse(localStorage.getItem('wishlist'))||[];
         let exists = wishlist.find(item => item.name === products[index].name);
         if (exists) {
             alert("Product already added!");

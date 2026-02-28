@@ -1,7 +1,7 @@
 let wishlistContainer = document.querySelector('.products-grid');
 
 function renderWishlist() {
-    let wishlistData = JSON.parse(localStorage.getItem('wishlist'));
+    let wishlistData = JSON.parse(localStorage.getItem('wishlist'))||[];
 
     if (wishlistData.length === 0) {
         wishlistContainer.innerHTML = `<h1 class="no-item">NO PRODUCTS ADDED</h1>`;

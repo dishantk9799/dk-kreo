@@ -1,7 +1,7 @@
 let cartContainer = document.querySelector('.products-grid');
 
 function renderCart() {
-    let cartData = JSON.parse(localStorage.getItem('cart'));
+    let cartData = JSON.parse(localStorage.getItem('cart'))||[];
 
     if (cartData.length === 0) {
         cartContainer.innerHTML = `<h1 class="no-item">NO PRODUCTS ADDED</h1>`;
