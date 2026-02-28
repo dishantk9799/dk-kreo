@@ -1,0 +1,524 @@
+:root {
+    --primary: #0a0a0f;
+    --secondary: #ffffff;
+    --tertiary: #685ACA;
+    --accent: #A56DCD;
+    --accent-light: #B9A7DD;
+    --rare: #747474;
+    --card-bg: linear-gradient(135deg, #1a1035 0%, #2d1b4e 50%, #1a0a2e 100%);
+    --card-border: rgba(167, 110, 220, 0.3);
+    --glow: rgba(138, 92, 255, 0.4);
+}
+
+@font-face {
+    font-family: "Jost";
+    src: url("https://db.onlinewebfonts.com/t/8c973d5643bfbb30c6f1f41adda34bff.eot");
+    src: url("https://db.onlinewebfonts.com/t/8c973d5643bfbb30c6f1f41adda34bff.eot?#iefix")format("embedded-opentype"),
+        url("https://db.onlinewebfonts.com/t/8c973d5643bfbb30c6f1f41adda34bff.woff2")format("woff2"),
+        url("https://db.onlinewebfonts.com/t/8c973d5643bfbb30c6f1f41adda34bff.woff")format("woff"),
+        url("https://db.onlinewebfonts.com/t/8c973d5643bfbb30c6f1f41adda34bff.ttf")format("truetype"),
+        url("https://db.onlinewebfonts.com/t/8c973d5643bfbb30c6f1f41adda34bff.svg#Jost")format("svg");
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+    background-color: var(--primary);
+    color: var(--secondary);
+    font-family: 'Jost', sans-serif;
+}
+
+main {
+    min-height: 100vh;
+    padding: 0 24px;
+}
+
+
+/* ========== HOME PAGE ========== */
+
+/* ========== NAVIGATION ========== */
+nav {
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 99;
+    background-color: var(--primary);
+}
+
+/* Desktop Menu */
+.desktop-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+    border: 1px solid var(--accent);
+}
+
+.menu-item:hover {
+    color: var(--secondary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.menu-item.active {
+    color: var(--secondary);
+    background: rgba(167, 110, 220, 0.15);
+}
+
+.cart-icon {
+    position: relative;
+}
+
+
+.menu-toggle {
+    display: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+    z-index: 998;
+}
+
+.menu-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ========== MOBILE MENU OVERLAY ========== */
+.mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.mobile-menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ========== MOBILE SLIDE-OUT MENU ========== */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -280px;
+    width: 280px;
+    height: 100vh;
+    background: linear-gradient(180deg, #12101a 0%, #1a1425 100%);
+    border-left: 1px solid rgba(167, 110, 220, 0.2);
+    z-index: 999;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.mobile-menu.active {
+    right: 0;
+}
+
+.mobile-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mobile-menu-header span {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--secondary);
+}
+
+.close-menu {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+    color: var(--rare);
+}
+
+.close-menu:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--secondary);
+}
+
+.mobile-menu-items {
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mobile-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 16px;
+    color: var(--rare);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.mobile-menu-item:hover {
+    color: var(--secondary);
+    background: rgba(167, 110, 220, 0.1);
+}
+
+.mobile-menu-item.active {
+    color: var(--secondary);
+    background: rgba(167, 110, 220, 0.2);
+}
+
+.mobile-menu-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 24px;
+    background: var(--accent);
+    border-radius: 0 4px 4px 0;
+}
+
+
+
+/* ========== PRODUCTS CONTAINER ========== */
+.products-container {
+    margin-top: 80px;
+    padding: 40px 0;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    justify-items: center;
+}
+
+/* ========== PRODUCT CARD ========== */
+.product-card {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+  
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: cardEntrance 0.6s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+@keyframes cardEntrance {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: rgba(167, 110, 220, 0.5);
+    box-shadow: 
+        0 20px 40px rgba(138, 92, 255, 0.2),
+        0 0 60px rgba(138, 92, 255, 0.1);
+}
+
+.card-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: var(--accent);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    z-index: 10;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px #1f01349d;
+    animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.card-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: var(--accent-light);
+}
+
+
+.card-image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px 24px 24px;
+    background: linear-gradient(to top, rgba(10, 5, 20, 0.95) 0%, transparent 100%);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--secondary);
+    margin-bottom: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.3px;
+}
+
+.card-rating {
+    position: absolute;
+    bottom: 0;
+    right: 5%;
+    display: flex;
+    align-items: center;
+    justify-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    z-index: 5;
+    background-color:var(--secondary);
+    padding: 2px 10px;
+    border-radius: 20px;
+}
+
+.stars {
+    display: flex;
+}
+
+.star {
+    width: 16px;
+    height: 16px;
+    color: #ffc107;
+}
+
+.wishlist-btn{
+    position: absolute;
+    bottom:0;
+    left: 5%;
+    z-index: 5;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.wishlist-btn:active{
+    color: #ff4757;
+}
+
+
+
+.rating-value {
+    font-size: 14px;
+    font-weight: 200;
+    color: var(--primary);
+}
+
+
+
+.card-price {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.current-price {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--secondary);
+    font-family: 'Roboto', sans-serif;
+}
+
+.original-price {
+    font-size: 14px;
+    color: var(--rare);
+    text-decoration: line-through;
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, var(--tertiary) 0%, var(--accent) 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Jost', sans-serif;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.add-to-cart-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.add-to-cart-btn:hover::before {
+    left: 100%;
+}
+
+.add-to-cart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(138, 92, 255, 0.4);
+}
+
+.add-to-cart-btn:active {
+    transform: translateY(0);
+}
+
+
+
+/* ========== CARD PAGE ========== */
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+    border: 1px solid var(--accent);
+}
+.back-btn:hover {
+    color: var(--secondary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.back-btn.active {
+    color: var(--secondary);
+    background: rgba(167, 110, 220, 0.15);
+}
+
+.no-item{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+}
+
+
+
+
+
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    main {
+        padding: 0 16px;
+    }
+    
+    .desktop-menu {
+        display: none;
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+    
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .product-card {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .card-image-wrapper {
+        padding: 30px 20px 15px;
+        min-height: 180px;
+    }
+    
+    .card-content {
+        padding: 16px 18px 20px;
+    }
+    
+    .card-title {
+        font-size: 14px;
+    }
+    
+    .current-price {
+        font-size: 20px;
+    }
+}
